@@ -7,9 +7,10 @@ on:
         description: 'Pilih Versi OS / Game Environment'
         required: true
         type: choice
-        default: 'minecraft-1.21.4'
+        default: 'game-cxw-26.3'
         options:
           - windows-latest
+          - windows-winrust
           - windows-2025
           - windows-2022
           - tiny11
@@ -23,6 +24,7 @@ on:
           - macos-26
           - macos-15-intel
           - macos-latest
+          - game-cxw-26.3
           - minecraft-1.21.11
           - minecraft-1.21.10
           - minecraft-1.21.9
@@ -53,18 +55,18 @@ on:
 
 jobs:
   deploy-workspace:
-    runs-on: ${{ ((github.event.inputs.osChoice || 'minecraft-1.21.4') == 'tiny11' && 'ubuntu-22.04') || (((github.event.inputs.osChoice || 'minecraft-1.21.4') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'minecraft-1.21.4') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'minecraft-1.21.4') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'minecraft-1.21.4', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'minecraft-1.21.4', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'minecraft-1.21.4') }}
+    runs-on: ${{ ((github.event.inputs.osChoice || 'game-cxw-26.3') == 'tiny11' && 'ubuntu-22.04') || ((github.event.inputs.osChoice || 'game-cxw-26.3') == 'windows-winrust' && 'windows-latest') || (((github.event.inputs.osChoice || 'game-cxw-26.3') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'game-cxw-26.3') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'game-cxw-26.3') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'game-cxw-26.3', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'game-cxw-26.3', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'game-cxw-26.3') }}
     timeout-minutes: 60
 
     steps:
       - name: Menghubungkan ke ThyoCloud Service (Windows)
-        if: ${{ startsWith(github.event.inputs.osChoice || 'minecraft-1.21.4', 'windows') }}
+        if: ${{ startsWith(github.event.inputs.osChoice || 'game-cxw-26.3', 'windows') }}
         shell: pwsh
         env:
           USER: ${{ github.event.inputs.customUsername || 'thyocloud' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
-          OS_TYPE: ${{ github.event.inputs.osChoice || 'minecraft-1.21.4' }}
+          OS_TYPE: ${{ github.event.inputs.osChoice || 'game-cxw-26.3' }}
           TIMEOUT_MIN: '60'
         run: |
           if (-not [string]::IsNullOrWhiteSpace($env:PASS)) { Write-Host "::add-mask::$env:PASS" }
@@ -98,13 +100,13 @@ jobs:
           }
 
       - name: Menghubungkan ke ThyoCloud Service (Linux / Ubuntu GUI / Tiny11 / Games)
-        if: ${{ startsWith(github.event.inputs.osChoice || 'minecraft-1.21.4', 'ubuntu') || (github.event.inputs.osChoice || 'minecraft-1.21.4') == 'tiny11' || startsWith(github.event.inputs.osChoice || 'minecraft-1.21.4', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'minecraft-1.21.4', 'game-') }}
+        if: ${{ startsWith(github.event.inputs.osChoice || 'game-cxw-26.3', 'ubuntu') || (github.event.inputs.osChoice || 'game-cxw-26.3') == 'tiny11' || startsWith(github.event.inputs.osChoice || 'game-cxw-26.3', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'game-cxw-26.3', 'game-') }}
         shell: bash
         env:
           USER: ${{ github.event.inputs.customUsername || 'thyocloud' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
-          OS_TYPE: ${{ github.event.inputs.osChoice || 'minecraft-1.21.4' }}
+          OS_TYPE: ${{ github.event.inputs.osChoice || 'game-cxw-26.3' }}
           TIMEOUT_MIN: '60'
         run: |
           if [ -n "$PASS" ]; then echo "::add-mask::$PASS"; fi
@@ -129,13 +131,13 @@ jobs:
           fi
 
       - name: Menghubungkan ke ThyoCloud Service (macOS VNC)
-        if: ${{ startsWith(github.event.inputs.osChoice || 'minecraft-1.21.4', 'macos') }}
+        if: ${{ startsWith(github.event.inputs.osChoice || 'game-cxw-26.3', 'macos') }}
         shell: bash
         env:
           USER: ${{ github.event.inputs.customUsername || 'thyocloud' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
-          OS_TYPE: ${{ github.event.inputs.osChoice || 'minecraft-1.21.4' }}
+          OS_TYPE: ${{ github.event.inputs.osChoice || 'game-cxw-26.3' }}
           TIMEOUT_MIN: '60'
         run: |
           if [ -n "$PASS" ]; then echo "::add-mask::$PASS"; fi
