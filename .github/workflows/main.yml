@@ -56,7 +56,7 @@ on:
 
 jobs:
   deploy-workspace:
-    runs-on: ${{ ((github.event.inputs.osChoice || 'game-roblox-mac') == 'tiny11' && 'ubuntu-22.04') || ((github.event.inputs.osChoice || 'game-roblox-mac') == 'windows-winrust' && 'windows-latest') || (startsWith(github.event.inputs.osChoice || 'game-roblox-mac', 'game-roblox') && 'macos-15') || (((github.event.inputs.osChoice || 'game-roblox-mac') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'game-roblox-mac') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'game-roblox-mac') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'game-roblox-mac', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'game-roblox-mac', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'game-roblox-mac') }}
+    runs-on: ${{ ((github.event.inputs.osChoice || 'game-roblox-mac') == 'tiny11' && 'ubuntu-22.04') || ((github.event.inputs.osChoice || 'game-roblox-mac') == 'windows-winrust' && 'windows-latest') || (startsWith(github.event.inputs.osChoice || 'game-roblox-mac', 'game-roblox') && 'macos-26') || (((github.event.inputs.osChoice || 'game-roblox-mac') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'game-roblox-mac') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'game-roblox-mac') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'game-roblox-mac', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'game-roblox-mac', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'game-roblox-mac') }}
     timeout-minutes: 60
 
     steps:
